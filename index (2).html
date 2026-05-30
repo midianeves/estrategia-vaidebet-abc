@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estratégia Captação Vaidebet – Copa ABC</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #00E676;
+    --verde-dark: #00C060;
+    --preto: #080C08;
+    --cinza-escuro: #111711;
+    --cinza-card: #161C16;
+    --cinza-borda: #243024;
+    --branco: #F0F5F0;
+    --amarelo: #FFD600;
+    --vermelho: #FF3D3D;
+    --azul: #00B8FF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #080C08 0%, #0D1A0D 50%, #080C08 100%);
+    padding: 60px 40px 50px;
+    border-bottom: 3px solid var(--verde);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,230,118,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '⚽';
+    position: absolute;
+    font-size: 220px;
+    bottom: -40px; right: 30px;
+    opacity: 0.04;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--verde);
+    color: var(--preto);
+    padding: 6px 18px 6px 10px;
+    border-radius: 4px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .logo-badge span { font-size: 18px; }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  .hero h1 em {
+    color: var(--verde);
+    font-style: normal;
+  }
+  .hero p.sub {
+    font-size: 15px;
+    color: #8AAE8A;
+    max-width: 520px;
+    margin-top: 16px;
+    line-height: 1.6;
+  }
+  .meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 3px;
+    border: 1px solid;
+  }
+  .tag.g { color: var(--verde); border-color: rgba(0,230,118,0.4); }
+  .tag.y { color: var(--amarelo); border-color: rgba(255,214,0,0.4); }
+  .tag.b { color: var(--azul); border-color: rgba(0,184,255,0.4); }
+
+  /* NÚMEROS */
+  .numbers-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--cinza-borda);
+  }
+  .num-item {
+    padding: 28px 24px;
+    border-right: 1px solid var(--cinza-borda);
+    transition: background 0.2s;
+  }
+  .num-item:last-child { border-right: none; }
+  .num-item:hover { background: var(--cinza-card); }
+  .num-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: var(--verde);
+    line-height: 1;
+  }
+  .num-label {
+    font-size: 12px;
+    color: #7A9A7A;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    padding: 0 40px 60px;
+  }
+
+  /* SECTION HEADER */
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 48px 0 24px;
+  }
+  .sec-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    color: var(--verde);
+    letter-spacing: 3px;
+  }
+  .sec-header h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .sec-line {
+    flex: 1;
+    height: 1px;
+    background: var(--cinza-borda);
+  }
+
+  /* FUNIL */
+  .funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .funnel-step {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 4px;
+  }
+  .funnel-bar {
+    flex: 1;
+    padding: 22px 28px;
+    border-radius: 6px;
+    position: relative;
+    cursor: default;
+    transition: filter 0.2s;
+  }
+  .funnel-bar:hover { filter: brightness(1.1); }
+  .funnel-step:nth-child(1) .funnel-bar { background: linear-gradient(135deg, #003D1A, #005C28); margin: 0 0px; }
+  .funnel-step:nth-child(2) .funnel-bar { background: linear-gradient(135deg, #004D22, #00703A); margin: 0 30px; }
+  .funnel-step:nth-child(3) .funnel-bar { background: linear-gradient(135deg, #006030, #00904A); margin: 0 60px; }
+  .funnel-step:nth-child(4) .funnel-bar { background: linear-gradient(135deg, #008040, #00C060); margin: 0 90px; }
+  .funnel-step:nth-child(4) .funnel-bar { border: 2px solid var(--verde); }
+
+  .funnel-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .funnel-desc { font-size: 13px; color: rgba(240,245,240,0.75); line-height: 1.5; }
+  .funnel-icon { font-size: 26px; position: absolute; right: 24px; top: 50%; transform: translateY(-50%); opacity: 0.7; }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--cinza-card);
+    border: 1px solid var(--cinza-borda);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .card.g::before { background: var(--verde); }
+  .card.y::before { background: var(--amarelo); }
+  .card.b::before { background: var(--azul); }
+  .card.r::before { background: var(--vermelho); }
+  .card:hover {
+    border-color: rgba(0,230,118,0.3);
+    transform: translateY(-2px);
+  }
+  .card-icon { font-size: 32px; margin-bottom: 14px; }
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .card-body { font-size: 13.5px; color: #8AAE8A; line-height: 1.65; }
+  .card-items {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: #A8C8A8;
+  }
+  .card-item::before {
+    content: '→';
+    color: var(--verde);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--verde), transparent);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -28px;
+    top: 4px;
+    width: 12px; height: 12px;
+    background: var(--verde);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(0,230,118,0.5);
+  }
+  .tl-phase {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .tl-body { font-size: 13.5px; color: #8AAE8A; line-height: 1.6; }
+
+  /* KPIs TABLE */
+  .kpi-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .kpi-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #5A7A5A;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--cinza-borda);
+  }
+  .kpi-table td {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(36,48,36,0.5);
+    color: #C0D8C0;
+  }
+  .kpi-table tr:last-child td { border-bottom: none; }
+  .kpi-table tr:hover td { background: rgba(0,230,118,0.04); }
+  .kpi-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--verde);
+  }
+  .badge-meta {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .badge-meta.alta { background: rgba(0,230,118,0.15); color: var(--verde); }
+  .badge-meta.media { background: rgba(255,214,0,0.15); color: var(--amarelo); }
+  .badge-meta.baixa { background: rgba(255,61,61,0.15); color: var(--vermelho); }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(0,230,118,0.08), rgba(0,192,96,0.04));
+    border: 1px solid rgba(0,230,118,0.25);
+    border-radius: 8px;
+    padding: 28px;
+    margin-top: 16px;
+  }
+  .highlight-box h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 12px;
+  }
+  .highlight-box p { font-size: 14px; color: #A0C0A0; line-height: 1.7; }
+
+  /* CHECKLIST */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--cinza-borda);
+    cursor: pointer;
+    transition: background 0.15s;
+    border-radius: 4px;
+  }
+  .check-item:hover { background: var(--cinza-card); }
+  .check-item input[type=checkbox] {
+    appearance: none;
+    width: 20px; height: 20px;
+    border: 2px solid var(--cinza-borda);
+    border-radius: 4px;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .check-item input[type=checkbox]:checked {
+    background: var(--verde);
+    border-color: var(--verde);
+  }
+  .check-item input[type=checkbox]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: -2px; left: 3px;
+    color: var(--preto);
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .check-text { font-size: 14px; color: #B0D0B0; }
+  .check-item input:checked ~ .check-text { text-decoration: line-through; color: #5A7A5A; }
+  .check-cat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .cc-presencial { background: rgba(0,230,118,0.12); color: var(--verde); }
+  .cc-digital { background: rgba(0,184,255,0.12); color: var(--azul); }
+  .cc-conteudo { background: rgba(255,214,0,0.12); color: var(--amarelo); }
+  .cc-tech { background: rgba(255,61,61,0.12); color: var(--vermelho); }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--cinza-borda);
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #3A5A3A;
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--verde);
+    letter-spacing: 3px;
+  }
+
+  @media (max-width: 700px) {
+    .hero { padding: 40px 20px 36px; }
+    .numbers-bar { grid-template-columns: repeat(2, 1fr); }
+    .main { padding: 0 20px 40px; }
+    .footer { padding: 20px; }
+    .funnel-step:nth-child(2) .funnel-bar { margin: 0 15px; }
+    .funnel-step:nth-child(3) .funnel-bar { margin: 0 30px; }
+    .funnel-step:nth-child(4) .funnel-bar { margin: 0 45px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="logo-badge"><span>⚽</span> Vaidebet × Copa ABC</div>
+  <h1>Estratégia de<br><em>Captação</em> de Clientes</h1>
+  <p class="sub">Plano completo para converter torcedores e familiares do futebol de várzea do ABC Paulista em usuários ativos da plataforma Vaidebet.</p>
+  <div class="meta-tags">
+    <span class="tag g">4 Cidades</span>
+    <span class="tag g">64 Times</span>
+    <span class="tag y">Presencial + Digital</span>
+    <span class="tag b">Captação + Fidelização</span>
+  </div>
+</div>
+
+<!-- NÚMEROS DO MERCADO -->
+<div class="numbers-bar">
+  <div class="num-item">
+    <div class="num-val">2.4M+</div>
+    <div class="num-label">Habitantes no ABC</div>
+  </div>
+  <div class="num-item">
+    <div class="num-val">64</div>
+    <div class="num-label">Times / Comunidades</div>
+  </div>
+  <div class="num-item">
+    <div class="num-val">~30</div>
+    <div class="num-label">Jogadores por time</div>
+  </div>
+  <div class="num-item">
+    <div class="num-val">1.920+</div>
+    <div class="num-label">Atletas envolvidos</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- FUNIL -->
+  <div class="sec-header">
+    <span class="sec-num">01</span>
+    <h2>Funil de Aquisição</h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="funnel">
+    <div class="funnel-step">
+      <div class="funnel-bar">
+        <div class="funnel-label">Awareness — Consciência</div>
+        <div class="funnel-desc">Torcedores, famílias e comunidades do ABC descobrem a Vaidebet pelo campeonato. Banners nas arenas, transmissão YouTube, tráfego pago e influenciadores locais.</div>
+        <div class="funnel-icon">📢</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-bar">
+        <div class="funnel-label">Interesse — Engajamento</div>
+        <div class="funnel-desc">Contato direto com a marca nas arenas. Abordagem por promotores, roleta de brindes, QR codes e demonstrações ao vivo da plataforma nos jogos.</div>
+        <div class="funnel-icon">🎯</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-bar">
+        <div class="funnel-label">Conversão — Cadastro</div>
+        <div class="funnel-desc">Cadastro feito na hora: promotores com tablets, QR code no ingresso, bônus de boas-vindas exclusivo Copa Vaidebet ABC. Facilitar ao máximo o onboarding.</div>
+        <div class="funnel-icon">📲</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-bar">
+        <div class="funnel-label">⚡ Fidelização — Retenção</div>
+        <div class="funnel-desc">Página exclusiva de apostas nos jogos do campeonato. Missões semanais, ranking de apostadores por cidade, e sorteio de brindes para usuários ativos.</div>
+        <div class="funnel-icon">🏆</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AÇÕES NO CAMPO -->
+  <div class="sec-header">
+    <span class="sec-num">02</span>
+    <h2>Ações Presenciais nas Arenas</h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card g">
+      <div class="card-icon">🎪</div>
+      <div class="card-title">Stand Vaidebet na Entrada</div>
+      <div class="card-body">Estrutura padronizada com identidade visual verde e branco, posicionada na entrada de cada arena das 4 cidades.</div>
+      <div class="card-items">
+        <div class="card-item">Promotores treinados para abordar torcedores</div>
+        <div class="card-item">Tablets/celulares para cadastro imediato</div>
+        <div class="card-item">QR code personalizado por cidade</div>
+        <div class="card-item">Bônus de boas-vindas exclusivo Copa ABC</div>
+      </div>
+    </div>
+    <div class="card y">
+      <div class="card-icon">🎡</div>
+      <div class="card-title">Carrinho Interativo & Roleta</div>
+      <div class="card-body">Carrinho Vaidebet circulando pela arena com brindes, distribuição de materiais e roleta de prêmios para quem se cadastrar na hora.</div>
+      <div class="card-items">
+        <div class="card-item">Camisetas, bonés e brindes da marca</div>
+        <div class="card-item">Bônus em créditos de aposta na roleta</div>
+        <div class="card-item">Cadastro = ingresso para sorteio maior</div>
+      </div>
+    </div>
+    <div class="card b">
+      <div class="card-icon">📺</div>
+      <div class="card-title">Transmissão ao Vivo no YouTube</div>
+      <div class="card-body">Usar as transmissões das partidas como canal de captação digital, alcançando torcedores que não podem ir ao estádio.</div>
+      <div class="card-items">
+        <div class="card-item">Banner com link de cadastro durante a live</div>
+        <div class="card-item">Locutor menciona Vaidebet ao longo do jogo</div>
+        <div class="card-item">Sorteio de bônus ao vivo para quem comentar</div>
+        <div class="card-item">Link fixado no chat com QR code</div>
+      </div>
+    </div>
+    <div class="card r">
+      <div class="card-icon">📸</div>
+      <div class="card-title">Ativação Instagramável</div>
+      <div class="card-body">Totem ou backdrop temático com a identidade Vaidebet Copa ABC para fotos. As pessoas compartilham nas redes gerando divulgação orgânica.</div>
+      <div class="card-items">
+        <div class="card-item">Hashtag #CopaVaidebetABC em destaque</div>
+        <div class="card-item">Prêmio para melhor foto da rodada</div>
+        <div class="card-item">Stories com tag = entrada na promoção</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESTRATÉGIA DIGITAL -->
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <h2>Estratégia Digital</h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card g">
+      <div class="card-icon">📱</div>
+      <div class="card-title">Página Exclusiva na Plataforma</div>
+      <div class="card-body">Criar uma seção dedicada na Vaidebet para apostas nos jogos da Copa ABC, com odds especiais e mercados exclusivos do campeonato.</div>
+      <div class="card-items">
+        <div class="card-item">Mercados: quem vai marcar, placar, vencedor</div>
+        <div class="card-item">Odds gerenciadas para limitar risco da casa</div>
+        <div class="card-item">Apostas mínimas acessíveis (ex: R$2)</div>
+      </div>
+    </div>
+    <div class="card b">
+      <div class="card-icon">📣</div>
+      <div class="card-title">Tráfego Pago Hiperlocal</div>
+      <div class="card-body">Campanhas no Meta Ads (Instagram/Facebook) e TikTok segmentadas por cidade: Diadema, Mauá, Santo André e São Bernardo do Campo.</div>
+      <div class="card-items">
+        <div class="card-item">Raio de 10km de cada arena nos dias de jogo</div>
+        <div class="card-item">Criativos com times locais e resultados reais</div>
+        <div class="card-item">Retargeting para quem clicou mas não cadastrou</div>
+      </div>
+    </div>
+    <div class="card y">
+      <div class="card-icon">🎙️</div>
+      <div class="card-title">Comentaristas na Beira do Campo</div>
+      <div class="card-body">Micro-influenciadores posicionados como narradores/comentaristas ao vivo durante os jogos — fazendo lives simultâneas no Instagram e TikTok, chamando o público para ir às arenas e se cadastrar.</div>
+      <div class="card-items">
+        <div class="card-item">1 influenciador por arena, a cada rodada</div>
+        <div class="card-item">Live começa 30 min antes do jogo (pico de tráfego)</div>
+        <div class="card-item">Menção obrigatória à Vaidebet a cada gol ou lance polêmico</div>
+        <div class="card-item">CTA direto: "entra no link da bio e se cadastra agora"</div>
+        <div class="card-item">Link rastreável por influenciador = comissão por cadastro</div>
+        <div class="card-item">Cortes dos melhores momentos viram Reels/TikToks no dia seguinte</div>
+      </div>
+    </div>
+    <div class="card r">
+      <div class="card-icon">💬</div>
+      <div class="card-title">Grupos de WhatsApp / Comunidades</div>
+      <div class="card-body">Os times já têm grupos de torcedores e familiares. Inserir a Vaidebet de forma orgânica nesses grupos com conteúdo de valor.</div>
+      <div class="card-items">
+        <div class="card-item">Kit para capitão/gerente do time compartilhar</div>
+        <div class="card-item">Tabelas de jogos, resultados e classificação</div>
+        <div class="card-item">Link exclusivo por time = rastreabilidade</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFLUENCIADORES DETALHADO -->
+  <div class="sec-header">
+    <span class="sec-num">03B</span>
+    <h2>Comentaristas na Beira do Campo — Detalhado</h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="highlight-box" style="margin-bottom: 20px;">
+    <h3>🎙️ A Lógica da Estratégia</h3>
+    <p>O campeonato já gera o público. O comentarista ao vivo é a ponte entre a emoção do jogo e o cadastro na Vaidebet. Ele não anuncia — ele <strong style="color: var(--branco);">vive o jogo junto com a audiência</strong> e integra a Vaidebet de forma natural na narrativa do momento.</p>
+  </div>
+
+  <div class="cards-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+    <div class="card g">
+      <div class="card-icon">🔎</div>
+      <div class="card-title">Perfil Ideal do Influenciador</div>
+      <div class="card-body">Não precisa ser grande — precisa ser autêntico e local.</div>
+      <div class="card-items">
+        <div class="card-item">Seguidores: 3k a 80k (micro tem mais conversão)</div>
+        <div class="card-item">Conteúdo já ligado a futebol, esporte ou comunidade</div>
+        <div class="card-item">Mora ou é reconhecido no ABC paulista</div>
+        <div class="card-item">Faz lives com frequência — audiência já habituada</div>
+        <div class="card-item">Tom espontâneo, não publicitário</div>
+      </div>
+    </div>
+    <div class="card b">
+      <div class="card-icon">📋</div>
+      <div class="card-title">Script Guia da Live</div>
+      <div class="card-body">Não é roteiro engessado — é um guia de momentos certos para mencionar a Vaidebet.</div>
+      <div class="card-items">
+        <div class="card-item"><strong style="color:var(--azul)">Abertura:</strong> "Tô aqui na arena, jogo daqui a pouco — entra aqui comigo. Já se cadastrou na Vaidebet? Link tá na bio"</div>
+        <div class="card-item"><strong style="color:var(--azul)">A cada gol:</strong> "GOOOOOL — imagina quem apostou nesse placar lá na Vaidebet!"</div>
+        <div class="card-item"><strong style="color:var(--azul)">Intervalo:</strong> CTA direto com link, mostrar a tela da plataforma ao vivo</div>
+        <div class="card-item"><strong style="color:var(--azul)">Final:</strong> Sorteio de brinde para quem comentou + mostrou que se cadastrou</div>
+      </div>
+    </div>
+    <div class="card y">
+      <div class="card-icon">💰</div>
+      <div class="card-title">Modelo de Remuneração</div>
+      <div class="card-body">Cachê fixo + comissão por cadastro — alinha o incentivo do influenciador com o objetivo da Vaidebet.</div>
+      <div class="card-items">
+        <div class="card-item">Cachê fixo por rodada coberta (R$200–R$800)</div>
+        <div class="card-item">+ R$5 a R$15 por cadastro via link rastreável</div>
+        <div class="card-item">Bônus se atingir meta de cadastros por jogo</div>
+        <div class="card-item">Kit Vaidebet (uniforme + material) para uso nas lives</div>
+      </div>
+    </div>
+    <div class="card r">
+      <div class="card-icon">🎬</div>
+      <div class="card-title">Conteúdo Pós-Jogo</div>
+      <div class="card-body">A live termina mas o conteúdo continua trabalhando. Cada jogo gera material para os dias seguintes.</div>
+      <div class="card-items">
+        <div class="card-item">Cortes dos melhores gols e lances para Reels e TikTok</div>
+        <div class="card-item">Post de resultado com menção à Vaidebet</div>
+        <div class="card-item">Stories com prévia da próxima rodada + chamada de cadastro</div>
+        <div class="card-item">Clipes reutilizados no tráfego pago como criativos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMOTORES DETALHADO -->
+  <div class="sec-header">
+    <span class="sec-num">03C</span>
+    <h2>Abordagem dos Promotores — Passo a Passo</h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="highlight-box" style="margin-bottom: 20px;">
+    <h3>🎯 Foco Total em Conversão</h3>
+    <p>O promotor não é divulgador do campeonato — o campeonato já faz isso. O promotor tem <strong style="color: var(--branco);">uma missão única: converter o torcedor presente em usuário cadastrado na Vaidebet</strong>, ali na hora, antes de ele sentar para ver o jogo.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Etapa 1 — Abordagem (0–20 seg)</div>
+      <div class="tl-title">Gancho pelo Jogo, Não pela Aposta</div>
+      <div class="tl-body">O promotor abre com gancho emocional ligado ao jogo. Exemplo: <em style="color: #A0C8A0">"E aí, você acha que o [time local] vai ganhar hoje?"</em> — cria rapport natural. Só depois de 2–3 trocas apresenta a Vaidebet: <em style="color: #A0C8A0">"Cara, você sabia que dá pra apostar no jogo de hoje e ainda ganhar brindes? Leva 1 minuto pra se cadastrar."</em></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Etapa 2 — Demonstração (20–60 seg)</div>
+      <div class="tl-title">Mostrar, Não Explicar</div>
+      <div class="tl-body">O promotor tira o tablet, abre a tela da Vaidebet e mostra o jogo do dia disponível. <em style="color: #A0C8A0">"Olha aqui — esse jogo tá disponível. Você coloca R$5 e se der certo leva R$18."</em> Visual e concreto. Nunca explicar apostas de forma técnica — mostrar o resultado possível em reais.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Etapa 3 — Oferta com Urgência (60–90 seg)</div>
+      <div class="tl-title">Bônus Exclusivo Agora</div>
+      <div class="tl-body">Apresentar o bônus de boas-vindas como exclusivo e limitado: <em style="color: #A0C8A0">"Quem se cadastra aqui hoje, antes do jogo começar, ganha R$X de bônus pra usar agora mesmo."</em> Reforçar que é só hoje, só aqui. Urgência real: o jogo começa em X minutos.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Etapa 4 — Facilitar o Cadastro (90–180 seg)</div>
+      <div class="tl-title">Zero Atrito</div>
+      <div class="tl-body">O promotor oferece o tablet já na tela de cadastro, ou aponta o QR code e acompanha. Se a pessoa tiver dúvida, ajuda na hora. Não deixar o lead ir embora para "fazer depois em casa" — a maioria não volta. Se estiver com pressa, coletar o WhatsApp e mandar o link direto pelo promotor para acompanhamento posterior.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Etapa 5 — Recompensa Imediata (após cadastro)</div>
+      <div class="tl-title">Fechar com Brinde Visível</div>
+      <div class="tl-body">Cadastrou? Brinde imediato e visível — caneta, adesivo, entrada na roleta, canudo personalizado. Isso reforça a decisão e gera buzz visual: outras pessoas veem o brinde e perguntam como conseguir, criando novas abordagens espontâneas no próprio público.</div>
+    </div>
+  </div>
+
+  <div class="cards-grid" style="margin-top: 24px;">
+    <div class="card g">
+      <div class="card-icon">📌</div>
+      <div class="card-title">Posicionamento dos Promotores</div>
+      <div class="card-body">Onde e quando cada promotor deve estar para maximizar contatos.</div>
+      <div class="card-items">
+        <div class="card-item"><strong style="color:var(--verde)">Na entrada:</strong> 1 promotor fixo no stand — aborda todo mundo que chega</div>
+        <div class="card-item"><strong style="color:var(--verde)">Circulando:</strong> 1–2 promotores pelo público durante o jogo</div>
+        <div class="card-item"><strong style="color:var(--verde)">No intervalo:</strong> momento de ouro — pico de pessoas em pé e receptivas</div>
+        <div class="card-item"><strong style="color:var(--verde)">Na saída:</strong> 1 promotor com oferta de "última chance" do bônus</div>
+      </div>
+    </div>
+    <div class="card b">
+      <div class="card-icon">🏋️</div>
+      <div class="card-title">Treinamento dos Promotores</div>
+      <div class="card-body">Cada promotor precisa dominar 3 coisas antes de ir a campo.</div>
+      <div class="card-items">
+        <div class="card-item">Usar a plataforma Vaidebet com fluência (simulação prévia)</div>
+        <div class="card-item">3 argumentos principais: jogo, bônus e facilidade</div>
+        <div class="card-item">Respostas para as 5 objeções mais comuns</div>
+        <div class="card-item">Meta: mínimo 10 cadastros por promotor por jogo</div>
+        <div class="card-item">Registrar diariamente: abordagens, cadastros e objeções</div>
+      </div>
+    </div>
+    <div class="card y">
+      <div class="card-icon">🚫</div>
+      <div class="card-title">Objeções & Como Responder</div>
+      <div class="card-body">As principais resistências que o promotor vai encontrar e como virar.</div>
+      <div class="card-items">
+        <div class="card-item"><strong style="color:var(--amarelo)">"Não sei apostar"</strong> → "É simples: você escolhe o time que acha que ganha — só isso"</div>
+        <div class="card-item"><strong style="color:var(--amarelo)">"Não tenho dinheiro"</strong> → "O bônus de boas-vindas é grátis — você não precisa depositar pra se cadastrar"</div>
+        <div class="card-item"><strong style="color:var(--amarelo)">"Depois eu faço"</strong> → "O bônus de hoje só vale aqui, antes do jogo começar"</div>
+        <div class="card-item"><strong style="color:var(--amarelo)">"Não confio"</strong> → "A Vaidebet é parceira oficial desse campeonato" (apontar para identidade visual do evento)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALENDÁRIO -->
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <h2>Calendário de Ativação</h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Pré-Campeonato — 3 a 4 semanas antes</div>
+      <div class="tl-title">Construção de Awareness</div>
+      <div class="tl-body">Anunciar o campeonato nas redes com identidade Vaidebet. Lançar tráfego pago. Firmar parcerias com influenciadores locais. Distribuir material gráfico para os 64 times. Criar página exclusiva na plataforma e testar cadastros.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Fase de Grupos — Rodadas 1 a 3 por cidade</div>
+      <div class="tl-title">Captação Intensiva</div>
+      <div class="tl-body">Stands e carrinho de brindes em todas as arenas. Promotores com tablets para cadastros. Lives no YouTube com chamadas de cadastro. Coleta de dados e otimização dos criativos de tráfego pago baseada em resultados reais.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Semifinal ABC — 4 campeões regionais</div>
+      <div class="tl-title">Pico de Engajamento</div>
+      <div class="tl-body">Evento de maior atenção: apostar nos semifinalistas. Promoção especial para novos cadastros nessa fase. Ampliar budget de tráfego pago. Sorteio ao vivo de grande prêmio entre cadastrados.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Grande Final — Copa Vaidebet ABC</div>
+      <div class="tl-title">Evento Máximo + Retenção</div>
+      <div class="tl-body">Grande ativação presencial. Transmissão ao vivo com patrocínio explícito da Vaidebet. Sorteio de prêmio exclusivo. Campanha de fidelização: missões para usuários continuarem apostando após o torneio.</div>
+    </div>
+  </div>
+
+  <!-- ESTRATÉGIAS DE CAPTAÇÃO + ENGAJAMENTO -->
+  <div class="sec-header">
+    <span class="sec-num">04B</span>
+    <h2>Estratégias de Captação + Engajamento</h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <!-- DESAFIO DO INTERVALO -->
+  <div class="card g" style="margin-bottom: 16px; border-color: rgba(0,230,118,0.35);">
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+      <div style="font-size:36px;">⚽</div>
+      <div>
+        <div class="card-title" style="margin-bottom:4px;">Desafio do Intervalo</div>
+        <div style="font-size:12px; color:#5A9A5A; text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">Ativação Presencial → Gatilho Digital</div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+      <div>
+        <div style="font-size:11px; color:var(--verde); text-transform:uppercase; letter-spacing:1.5px; font-weight:700; margin-bottom:10px;">Dinâmicas disponíveis</div>
+        <div class="card-items">
+          <div class="card-item">Chute a gol — torcedor bate pênalti</div>
+          <div class="card-item">Bater no travessão — prêmio se acertar</div>
+          <div class="card-item">Desafio da torcida — grita mais alto, canta, etc.</div>
+          <div class="card-item">Rodada de perguntas sobre o jogo</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:var(--verde); text-transform:uppercase; letter-spacing:1.5px; font-weight:700; margin-bottom:10px;">Como funciona a entrada</div>
+        <div class="card-items">
+          <div class="card-item">Só participa quem mostrar cadastro na Vaidebet</div>
+          <div class="card-item">QR Code no palco para cadastrar na hora</div>
+          <div class="card-item">Seguir a página da Vaidebet = voto extra no desafio da torcida</div>
+          <div class="card-item">Promotor ao lado para cadastrar quem ainda não tem conta</div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:0; padding:16px 20px;">
+      <h3 style="font-size:14px; margin-bottom:6px;">💡 Por que funciona</h3>
+      <p style="font-size:13px;">O intervalo é o momento de maior movimentação e atenção do público — todo mundo está em pé, animado e com o celular na mão. A dinâmica transforma o cadastro em ingresso para participar da diversão, não em obrigação. Público físico vira audiência digital na mesma hora.</p>
+    </div>
+  </div>
+
+  <!-- RANKING DAS TORCIDAS -->
+  <div class="card y" style="margin-bottom: 16px; border-color: rgba(255,214,0,0.35);">
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+      <div style="font-size:36px;">🏆</div>
+      <div>
+        <div class="card-title" style="margin-bottom:4px;">Desafio das Torcidas — Ranking de Cadastros</div>
+        <div style="font-size:12px; color:#9A8A00; text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">Cada diretoria vira equipe de vendas</div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+      <div>
+        <div style="font-size:11px; color:var(--amarelo); text-transform:uppercase; letter-spacing:1.5px; font-weight:700; margin-bottom:10px;">Como funciona</div>
+        <div class="card-items">
+          <div class="card-item">Cada time recebe um cupom exclusivo (ex: <strong style="color:var(--amarelo)">CORINTHIANSDIAD</strong>)</div>
+          <div class="card-item">Torcedores usam o cupom ao se cadastrar na Vaidebet</div>
+          <div class="card-item">Ranking ao vivo de cadastros por time, exibido nas arenas e nas redes</div>
+          <div class="card-item">O time com mais cadastros por rodada ganha premiação extra</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:var(--amarelo); text-transform:uppercase; letter-spacing:1.5px; font-weight:700; margin-bottom:10px;">Premiação sugerida</div>
+        <div class="card-items">
+          <div class="card-item">Bolas, coletes, materiais esportivos para o time vencedor</div>
+          <div class="card-item">Dinheiro direto para a comunidade do time campeão do ranking</div>
+          <div class="card-item">Destaque no painel da arena e nas redes da Copa Vaidebet ABC</div>
+          <div class="card-item">Premiação parcial por rodada — mantém engajamento constante</div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:0; padding:16px 20px; background: linear-gradient(135deg, rgba(255,214,0,0.07), rgba(255,214,0,0.03)); border-color: rgba(255,214,0,0.2);">
+      <h3 style="font-size:14px; margin-bottom:6px; color:var(--amarelo);">💡 Por que funciona</h3>
+      <p style="font-size:13px;">A diretoria, o capitão e os próprios jogadores passam a divulgar ativamente o cupom para a torcida — o esforço de captação sai de cima da Vaidebet e vai para dentro das comunidades. É captação com custo de distribuição zero e alcance orgânico máximo.</p>
+    </div>
+  </div>
+
+  <!-- KIT ATLETA AFILIADO -->
+  <div class="card b" style="margin-bottom: 16px; border-color: rgba(0,184,255,0.35);">
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+      <div style="font-size:36px;">👕</div>
+      <div>
+        <div class="card-title" style="margin-bottom:4px;">Kit Atleta com Link de Afiliado</div>
+        <div style="font-size:12px; color:#007AA0; text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">1.920 atletas virando promotores orgânicos</div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+      <div>
+        <div style="font-size:11px; color:var(--azul); text-transform:uppercase; letter-spacing:1.5px; font-weight:700; margin-bottom:10px;">O que tem no kit</div>
+        <div class="card-items">
+          <div class="card-item">Cartão personalizado com QR Code exclusivo do jogador</div>
+          <div class="card-item">Link de afiliado rastreável vinculado ao nome do atleta</div>
+          <div class="card-item">Instrução simples: "Compartilhe com amigos e família"</div>
+          <div class="card-item">Adesivo Vaidebet para capacete, celular ou bolsa</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:var(--azul); text-transform:uppercase; letter-spacing:1.5px; font-weight:700; margin-bottom:10px;">Benefícios por indicação</div>
+        <div class="card-items">
+          <div class="card-item">Bônus na plataforma por cada cadastro via seu link</div>
+          <div class="card-item">Ranking de atletas embaixadores com premiação mensal</div>
+          <div class="card-item">Destaque do jogador top 3 nas redes da Copa</div>
+          <div class="card-item">Alternativa coletiva: pontos acumulam para o time inteiro</div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:0; padding:16px 20px; background: linear-gradient(135deg, rgba(0,184,255,0.07), rgba(0,184,255,0.03)); border-color: rgba(0,184,255,0.2);">
+      <h3 style="font-size:14px; margin-bottom:6px; color:var(--azul);">💡 Por que funciona</h3>
+      <p style="font-size:13px;">Cada jogador tem sua rede de família, amigos e colegas de trabalho que torce por ele. São círculos quentes de confiança — a indicação de um atleta tem credibilidade que nenhum anúncio pago consegue replicar. Com 64 times e ~30 jogadores cada, são potencialmente 1.920 canais de captação ativados junto com a entrega dos uniformes.</p>
+    </div>
+  </div>
+
+  <!-- PÁGINAS DE MEMES E VÁRZEA -->
+  <div class="card r" style="margin-bottom: 16px; border-color: rgba(255,61,61,0.35);">
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+      <div style="font-size:36px;">📲</div>
+      <div>
+        <div class="card-title" style="margin-bottom:4px;">Páginas de Memes e Notícias da Várzea</div>
+        <div style="font-size:12px; color:#9A2020; text-transform:uppercase; letter-spacing:1.5px; font-weight:700;">Audiência pronta, engajamento orgânico</div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+      <div>
+        <div style="font-size:11px; color:var(--vermelho); text-transform:uppercase; letter-spacing:1.5px; font-weight:700; margin-bottom:10px;">Como identificar as páginas certas</div>
+        <div class="card-items">
+          <div class="card-item">Perfis do Instagram com cobertura de várzea no ABC</div>
+          <div class="card-item">Páginas de humor/memes de futebol amador local</div>
+          <div class="card-item">Grupos de WhatsApp de árbitros, técnicos e diretores</div>
+          <div class="card-item">Prioridade: engajamento real acima de número de seguidores</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:var(--vermelho); text-transform:uppercase; letter-spacing:1.5px; font-weight:700; margin-bottom:10px;">O que produzir em parceria</div>
+        <div class="card-items">
+          <div class="card-item">Resenha pós-jogo com "quem apostaria nesse resultado?"</div>
+          <div class="card-item">Meme do lance polêmico com CTA de cadastro na legenda</div>
+          <div class="card-item">Enquete de resultado antes da rodada + link Vaidebet</div>
+          <div class="card-item">Bastidores exclusivos: vestiário, aquecimento, celebrações</div>
+          <div class="card-item">Ranking de artilheiros e destaque da rodada patrocinados</div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:0; padding:16px 20px; background: linear-gradient(135deg, rgba(255,61,61,0.07), rgba(255,61,61,0.03)); border-color: rgba(255,61,61,0.2);">
+      <h3 style="font-size:14px; margin-bottom:6px; color:var(--vermelho);">💡 Por que funciona</h3>
+      <p style="font-size:13px;">Essas páginas já têm a audiência certa: são exatamente as pessoas que assistem à várzea do ABC, conhecem os times e os jogadores, e vão querer participar do que está acontecendo. O conteúdo não parece publicidade — parece cobertura. E o link de cadastro chega embutido na resenha, não como anúncio.</p>
+    </div>
+  </div>
+
+
+  <!-- KPIs -->
+  <div class="sec-header">
+    <span class="sec-num">05</span>
+    <h2>Metas & Métricas de Sucesso</h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card g" style="padding: 0; overflow: hidden;">
+    <table class="kpi-table">
+      <thead>
+        <tr>
+          <th>Métrica</th>
+          <th>Meta</th>
+          <th>Prioridade</th>
+          <th>Canal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Novos cadastros (todo o campeonato)</td>
+          <td><span class="kpi-val">5.000+</span></td>
+          <td><span class="badge-meta alta">Alta</span></td>
+          <td>Presencial + Digital</td>
+        </tr>
+        <tr>
+          <td>Taxa de conversão stand → cadastro</td>
+          <td><span class="kpi-val">25%+</span></td>
+          <td><span class="badge-meta alta">Alta</span></td>
+          <td>Presencial</td>
+        </tr>
+        <tr>
+          <td>Custo por aquisição (CPA) digital</td>
+          <td><span class="kpi-val">&lt;R$30</span></td>
+          <td><span class="badge-meta alta">Alta</span></td>
+          <td>Tráfego Pago</td>
+        </tr>
+        <tr>
+          <td>Visualizações nas lives (total)</td>
+          <td><span class="kpi-val">50k+</span></td>
+          <td><span class="badge-meta media">Média</span></td>
+          <td>YouTube</td>
+        </tr>
+        <tr>
+          <td>Taxa de retenção (apostar 2ª vez)</td>
+          <td><span class="kpi-val">35%+</span></td>
+          <td><span class="badge-meta alta">Alta</span></td>
+          <td>Plataforma</td>
+        </tr>
+        <tr>
+          <td>Menções orgânicas nas redes sociais</td>
+          <td><span class="kpi-val">500+</span></td>
+          <td><span class="badge-meta media">Média</span></td>
+          <td>Redes Sociais</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ALERTA IMPORTANTE -->
+  <div class="highlight-box" style="margin-top: 32px;">
+    <h3>⚠️ Ponto Crítico: Apostas nos Jogos Locais</h3>
+    <p>Criar mercados de apostas nos próprios jogos do campeonato é uma ótima alavanca de engajamento, <strong style="color: var(--branco);">mas exige controle rigoroso de risco.</strong> Recomenda-se: odds com margem conservadora, limite de apostas por mercado (ex: R$500 total por jogo), monitoramento de resultados em tempo real, e avaliar a viabilidade jurídica/regulatória de apostas em futebol amador na plataforma. Como alternativa mais segura, oferecer apostas em jogos profissionais durante o horário dos eventos da Copa ABC.</p>
+  </div>
+
+  <!-- CHECKLIST EXECUTIVO -->
+  <div class="sec-header">
+    <span class="sec-num">06</span>
+    <h2>Checklist de Execução</h2>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="card g" style="padding: 0; border-radius: 8px; overflow: hidden;">
+    <div class="checklist">
+      <div class="check-item"><input type="checkbox"><span class="check-text">Criar identidade visual da Copa Vaidebet ABC (banners, QR codes, materiais)</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Contratar e treinar promotores para os stands nas 4 cidades</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Montar estrutura dos stands com tablets e internet nas arenas</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Produzir o carrinho de brindes e estoque de brindes Vaidebet</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Criar totem/backdrop instagramável com #CopaVaidebetABC</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Lançar página exclusiva Copa ABC dentro da plataforma Vaidebet</span><span class="check-cat cc-tech">Tech</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Criar bônus de boas-vindas exclusivo para cadastros via Copa ABC</span><span class="check-cat cc-tech">Tech</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Gerar QR codes rastreáveis por cidade e por influenciador</span><span class="check-cat cc-tech">Tech</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Configurar transmissão ao vivo no YouTube com overlay da Vaidebet</span><span class="check-cat cc-conteudo">Conteúdo</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Produzir criativos de vídeo/imagem para tráfego pago (Meta + TikTok)</span><span class="check-cat cc-digital">Digital</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Mapear e contratar micro-influenciadores comentaristas por cidade (1 por arena por rodada)</span><span class="check-cat cc-digital">Digital</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Criar script guia de live: momentos-chave de CTA durante o jogo</span><span class="check-cat cc-conteudo">Conteúdo</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Gerar links rastreáveis individuais por influenciador para medir cadastros</span><span class="check-cat cc-tech">Tech</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Definir modelo de remuneração: cachê fixo + comissão por cadastro</span><span class="check-cat cc-digital">Digital</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Treinar promotores: uso da plataforma, argumentos de venda e respostas a objeções</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Definir posicionamento dos promotores por área da arena (entrada, circulação, intervalo, saída)</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Criar planilha diária de registro por promotor: abordagens, cadastros e objeções</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Criar kit de divulgação para capitães/gerentes dos 64 times</span><span class="check-cat cc-conteudo">Conteúdo</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Lançar campanhas de tráfego pago hiperlocal por cidade</span><span class="check-cat cc-digital">Digital</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Monitorar CPA e conversões semanalmente e otimizar</span><span class="check-cat cc-digital">Digital</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Planejar grande sorteio na Final com premiação para cadastrados</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Criar fluxo de retenção pós-campeonato (missões, notificações, re-engajamento)</span><span class="check-cat cc-tech">Tech</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Organizar Desafio do Intervalo: contratar equipe de animação e definir dinâmicas por rodada</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Garantir promotor e tablet no palco do intervalo para converter participantes na hora</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Criar cupom exclusivo por time (ex: CORINTHIANSDIAD) e configurar rastreamento na plataforma</span><span class="check-cat cc-tech">Tech</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Apresentar o Ranking das Torcidas às diretorias dos 64 times e combinar premiação por rodada</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Produzir Kit Atleta com cartão QR Code personalizado por jogador para entrega junto ao uniforme</span><span class="check-cat cc-presencial">Presencial</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Configurar programa de afiliados para atletas com rastreamento individual de cadastros</span><span class="check-cat cc-tech">Tech</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Mapear páginas de memes e notícias de várzea do ABC e fechar parcerias de conteúdo</span><span class="check-cat cc-digital">Digital</span></div>
+      <div class="check-item"><input type="checkbox"><span class="check-text">Criar calendário de conteúdo semanal com as páginas parceiras (resenha, meme, ranking, bastidores)</span><span class="check-cat cc-conteudo">Conteúdo</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span class="footer-label">Estratégia Captação Vaidebet × Copa ABC Paulista</span>
+  <span class="footer-brand">VAIDEBET</span>
+</div>
+
+</body>
+</html>
